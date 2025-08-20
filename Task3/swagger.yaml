@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  title: Movie API
+  version: 1.0.0
+  description: A simple Movie API with mocks
+
+paths:
+  /movies:
+    get:
+      summary: Get all movies
+      responses:
+        '200':
+          description: A list of movies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    title:
+                      type: string
+                    director:
+                      type: string
+
+  /movies/{id}:
+    put:
+      summary: Update a movie by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the movie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                director:
+                  type: string
+      responses:
+        '200':
+          description: The updated movie
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  title:
+                    type: string
+                  director:
+                    type: string
+        '404':
+          description: Movie not found
